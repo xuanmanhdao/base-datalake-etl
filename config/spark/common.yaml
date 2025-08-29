@@ -1,0 +1,53 @@
+spark:
+  hadoop:
+    fs:
+      s3a.bucket.vtb-datalake-curatedzone:
+        aws.credentials.provider: com.ibm.iae.s3.credentialprovider.WatsonxCredentialsProvider
+        custom.signers: WatsonxAWSV4Signer:com.ibm.iae.s3.credentialprovider.WatsonxAWSV4Signer
+        endpoint: http://10.0.229.79:9001
+        path.style.access: true
+        s3.signing-algorithm: WatsonxAWSV4Signer
+      s3a.bucket.vtb-landingzone:
+        aws.credentials.provider: com.ibm.iae.s3.credentialprovider.WatsonxCredentialsProvider
+        custom.signers: WatsonxAWSV4Signer:com.ibm.iae.s3.credentialprovider.WatsonxAWSV4Signer
+        endpoint: http://10.0.229.79:9001
+        path.style.access: true
+        s3.signing-algorithm: WatsonxAWSV4Signer
+      s3a.bucket.vtb-datalake-standardizedzone:
+        aws.credentials.provider: com.ibm.iae.s3.credentialprovider.WatsonxCredentialsProvider
+        custom.signers: WatsonxAWSV4Signer:com.ibm.iae.s3.credentialprovider.WatsonxAWSV4Signer
+        endpoint: http://10.0.229.79:9001
+        path.style.access: true
+        s3.signing-algorithm: WatsonxAWSV4Signer
+    wxd:
+      cas.endpoint: https://ibm-lh-lakehouse-cas-svc.cloud-pak-data-operands.svc.cluster.local:8780/cas/v1/signature
+      instanceId: 1753807843402027
+      apikey: "ZenApiKey Y3BhZG1pbjphVzV6ZEdGdVkyVTZPbVY2Tm5JeU0zZ3haRE56TVhkMU5UQT0="
+  hive:
+    metastore:
+      client:
+        auth.mode: PLAIN
+        plain:
+          username: ibmlhapikey_cpadmin
+          password: aW5zdGFuY2U6OmV6NnIyM3gxZDNzMXd1NTA=
+      use.SSL: true
+      truststore:
+        path: file:///opt/ibm/jdk/lib/security/cacerts
+        password: changeit
+        type: JKS
+      uris: thrift://ibm-lh-lakehouse-mds-thrift-svc.cloud-pak-data-operands.svc.cluster.local:8380
+  serializer: org.apache.spark.serializer.KryoSerializer
+  sql:
+    extensions: org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions,io.delta.sql.DeltaSparkSessionExtension,org.apache.spark.sql.hudi.HoodieSparkSessionExtension
+    iceberg.vectorization.enabled: false
+    catalogImplementation: hive
+    catalog:
+      vtb_curatedzone: org.apache.iceberg.spark.SparkCatalog
+      vtb_curatedzone.type: hive
+      vtb_curatedzone.warehouse: s3a://vtb-datalake-curatedzone
+      vtb_landingzone: org.apache.iceberg.spark.SparkCatalog
+      vtb_landingzone.type: hive
+      vtb_landingzone.warehouse: s3a://vtb-landingzone
+      vtb_standardizedzone: org.apache.iceberg.spark.SparkCatalog
+      vtb_standardizedzone.type: hive
+      vtb_standardizedzone.warehouse: s3a://vtb-datalake-standardizedzone

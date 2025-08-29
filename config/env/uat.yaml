@@ -1,0 +1,9 @@
+env: uat
+sources:
+  oracle_profile:
+    url: jdbc:oracle:thin:@//ora-uat:1521/ORCL
+    user: PROFILE
+    password: <pwd-uat>
+    fetchsize: 100000
+    table: PRF_CUSTOMER
+logging: { level: INFO }

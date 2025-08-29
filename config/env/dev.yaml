@@ -1,0 +1,9 @@
+env: dev
+sources:
+  oracle_profile:
+    url: jdbc:oracle:thin:@//ora-dev:1521/ORCL
+    user: PROFILE
+    password: <pwd-dev>
+    fetchsize: 100000
+    table: PRF_CUSTOMER
+logging: { level: INFO }
